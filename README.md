@@ -4,6 +4,10 @@ A responsive, static catalog for browsing this game collection. It uses the game
 records in `data/games.json` and cover art in `gallery/`; no backend, build step,
 or third-party runtime dependencies are required.
 
+## Published on Github Pages
+
+[https://ropaolle.github.io/copilot/](https://ropaolle.github.io/copilot/)
+
 ## Features
 
 - Search game names, IDs, and descriptions.
