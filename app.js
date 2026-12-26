@@ -12,6 +12,8 @@ const emptyMessage = document.querySelector("#empty-message");
 const resultCount = document.querySelector("#result-count");
 const gameDialog = document.querySelector("#game-dialog");
 const detailCover = document.querySelector("#detail-cover");
+const detailCoverBackdrop = document.querySelector("#detail-cover-backdrop");
+const detailCoverFrame = document.querySelector("#detail-cover-frame");
 const detailCoverFallback = document.querySelector("#detail-cover-fallback");
 const detailPlatform = document.querySelector("#detail-platform");
 const detailTitle = document.querySelector("#detail-title");
@@ -70,20 +72,29 @@ function setOptions(select, values, formatLabel = (value) => value) {
   }
 }
 
-function setCover(image, fallback, game, altText) {
+function setCover(image, backdrop, frame, fallback, game, altText, showFrontOnly = false) {
   image.hidden = false;
+  backdrop.hidden = false;
+  frame.hidden = false;
   fallback.hidden = true;
   image.alt = altText;
-  image.classList.toggle(
-    "cover-image--front-panel",
-    game.type === "wii" || game.type === "gamecube",
+  frame.classList.toggle(
+    "cover-image-frame--front-only",
+    showFrontOnly && (game.type === "wii" || game.type === "gamecube" || game.type === "wiiware"),
   );
-  image.onerror = () => {
+  const showFallback = () => {
     image.hidden = true;
+    backdrop.hidden = true;
+    frame.hidden = true;
     fallback.hidden = false;
     image.onerror = null;
+    backdrop.onerror = null;
   };
-  image.src = `./gallery/${encodeURIComponent(game.type)}/${encodeURIComponent(game.id)}.webp`;
+  image.onerror = showFallback;
+  backdrop.onerror = showFallback;
+  const src = `./gallery/${encodeURIComponent(game.type)}/${encodeURIComponent(game.id)}.webp`;
+  image.src = src;
+  backdrop.src = src;
 }
 
 function getGameStates(game) {
@@ -104,15 +115,23 @@ function createGameCard(game) {
   button.addEventListener("click", () => showGameDetails(game));
 
   const art = createElement("div", "game-card__art");
+  const backdrop = createElement("img", "cover-backdrop");
+  backdrop.alt = "";
+  backdrop.setAttribute("aria-hidden", "true");
+  backdrop.loading = "lazy";
+  backdrop.decoding = "async";
+
+  const frame = createElement("div", "cover-image-frame");
   const image = createElement("img");
   image.loading = "lazy";
   image.decoding = "async";
   const fallback = createElement("span", "cover-fallback", "Cover unavailable");
   fallback.hidden = true;
-  setCover(image, fallback, game, "");
+  setCover(image, backdrop, frame, fallback, game, "", true);
+  frame.append(image);
 
   const platform = createElement("span", "platform-chip", formatPlatform(game.type));
-  art.append(image, fallback, platform);
+  art.append(backdrop, frame, fallback, platform);
 
   const body = createElement("div", "game-card__body");
   const year = typeof game.date === "string" ? game.date.slice(0, 4) : "";
@@ -211,7 +230,14 @@ function showGameDetails(game) {
   appendFact("Region", game.region);
   appendFact("Game ID", game.id);
 
-  setCover(detailCover, detailCoverFallback, game, `Cover art for ${game.name}`);
+  setCover(
+    detailCover,
+    detailCoverBackdrop,
+    detailCoverFrame,
+    detailCoverFallback,
+    game,
+    `Cover art for ${game.name}`,
+  );
   gameDialog.showModal();
 }
 

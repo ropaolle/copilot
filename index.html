@@ -133,12 +133,15 @@
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="detail-title">
       <form method="dialog" class="dialog-close-form">
         <button class="dialog-close" type="submit" aria-label="Close game details">
-          <span aria-hidden="true">×</span>
+          <span aria-hidden="true">✕</span>
         </button>
       </form>
       <div class="dialog-layout">
         <div class="dialog-art">
-          <img id="detail-cover" alt="">
+          <img id="detail-cover-backdrop" class="cover-backdrop" alt="" aria-hidden="true">
+          <div id="detail-cover-frame" class="cover-image-frame">
+            <img id="detail-cover" alt="">
+          </div>
           <span id="detail-cover-fallback" class="cover-fallback" hidden>Cover unavailable</span>
         </div>
         <div class="dialog-copy">

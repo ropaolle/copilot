@@ -432,34 +432,58 @@ select:focus-visible {
 .game-card__art {
   position: relative;
   display: grid;
-  aspect-ratio: 0.78;
+  aspect-ratio: 1;
   overflow: hidden;
   place-items: center;
   background:
     radial-gradient(ellipse at 50% 25%, #343d32, #171b18 68%);
 }
 
-.game-card__art img {
+.cover-backdrop {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  filter: blur(16px);
+  opacity: 0.55;
+  pointer-events: none;
+  transform: scale(1.05);
+}
+
+.cover-image-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+.cover-image-frame img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+}
+
+.cover-image-frame--front-only {
+  inset: 0 0 0 auto;
+  width: 70.7%;
+  overflow: hidden;
+}
+
+.cover-image-frame--front-only img {
+  max-width: 100%;
+  height: auto;
+  object-position: right;
   object-fit: cover;
-  transition: transform 250ms ease;
-}
-
-.game-card:hover .game-card__art img:not(.cover-image--front-panel) {
-  transform: scale(1.035);
-}
-
-.cover-image--front-panel {
-  object-position: right center;
-  transform: scale(1.12);
-  transform-origin: right center;
+  aspect-ratio: 7 / 10;
 }
 
 .platform-chip {
   position: absolute;
   top: 0.65rem;
   left: 0.65rem;
+  z-index: 2;
   max-width: calc(100% - 1.3rem);
   overflow: hidden;
   padding: 0.36rem 0.52rem;
@@ -475,6 +499,8 @@ select:focus-visible {
 }
 
 .cover-fallback {
+  position: relative;
+  z-index: 2;
   padding: 1rem;
   color: var(--soft);
   font-family: var(--mono);
@@ -637,12 +663,13 @@ select:focus-visible {
 }
 
 .dialog-art {
+  position: relative;
   display: grid;
-  min-height: 265px;
+  min-height: 0;
   overflow: hidden;
   place-items: center;
   align-self: start;
-  aspect-ratio: 0.78;
+  aspect-ratio: 1;
   border-radius: 0.6rem;
   background: #151915;
 }
@@ -650,7 +677,7 @@ select:focus-visible {
 .dialog-art img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .dialog-copy {
