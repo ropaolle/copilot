@@ -446,8 +446,14 @@ select:focus-visible {
   transition: transform 250ms ease;
 }
 
-.game-card:hover .game-card__art img {
+.game-card:hover .game-card__art img:not(.cover-image--front-panel) {
   transform: scale(1.035);
+}
+
+.cover-image--front-panel {
+  object-position: right center;
+  transform: scale(1.12);
+  transform-origin: right center;
 }
 
 .platform-chip {

@@ -74,6 +74,10 @@ function setCover(image, fallback, game, altText) {
   image.hidden = false;
   fallback.hidden = true;
   image.alt = altText;
+  image.classList.toggle(
+    "cover-image--front-panel",
+    game.type === "wii" || game.type === "gamecube",
+  );
   image.onerror = () => {
     image.hidden = true;
     fallback.hidden = false;
