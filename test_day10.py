@@ -13,6 +13,10 @@ class LookAndSayTests(unittest.TestCase):
     def test_returns_length_after_requested_number_of_rounds(self):
         self.assertEqual(look_and_say_length("1", 5), 6)
 
+    def test_returns_both_puzzle_answers(self):
+        self.assertEqual(look_and_say_length("1113222113", 40), 252594)
+        self.assertEqual(look_and_say_length("1113222113", 50), 3579328)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,6 @@
 const DEFAULT_INPUT = "1113222113";
-const ROUNDS = 40;
+const PART_ONE_ROUNDS = 40;
+const PART_TWO_ROUNDS = 50;
 
 function nextSequence(sequence) {
   let result = "";
@@ -15,7 +16,7 @@ function nextSequence(sequence) {
   return result;
 }
 
-function lookAndSayLength(input, rounds = ROUNDS) {
+function lookAndSayLength(input, rounds = PART_ONE_ROUNDS) {
   let sequence = input;
   for (let round = 0; round < rounds; round += 1) {
     sequence = nextSequence(sequence);
@@ -36,7 +37,8 @@ function main() {
     process.exitCode = 2;
     return;
   }
-  console.log(lookAndSayLength(input));
+  console.log(lookAndSayLength(input, PART_ONE_ROUNDS));
+  console.log(lookAndSayLength(input, PART_TWO_ROUNDS));
 }
 
 if (require.main === module) {

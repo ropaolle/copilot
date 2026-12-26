@@ -2,7 +2,8 @@ use std::env;
 use std::process;
 
 const DEFAULT_INPUT: &str = "1113222113";
-const ROUNDS: usize = 40;
+const PART_ONE_ROUNDS: usize = 40;
+const PART_TWO_ROUNDS: usize = 50;
 
 fn next_sequence(sequence: &str) -> String {
     let digits = sequence.as_bytes();
@@ -43,12 +44,15 @@ fn main() {
         process::exit(2);
     }
 
-    println!("{}", look_and_say_length(&input, ROUNDS));
+    println!("{}", look_and_say_length(&input, PART_ONE_ROUNDS));
+    println!("{}", look_and_say_length(&input, PART_TWO_ROUNDS));
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{look_and_say_length, next_sequence};
+    use super::{
+        look_and_say_length, next_sequence, DEFAULT_INPUT, PART_ONE_ROUNDS, PART_TWO_ROUNDS,
+    };
 
     #[test]
     fn produces_example_steps() {
@@ -62,5 +66,11 @@ mod tests {
     #[test]
     fn returns_length_after_requested_rounds() {
         assert_eq!(look_and_say_length("1", 5), 6);
+    }
+
+    #[test]
+    fn returns_both_puzzle_answers() {
+        assert_eq!(look_and_say_length(DEFAULT_INPUT, PART_ONE_ROUNDS), 252594);
+        assert_eq!(look_and_say_length(DEFAULT_INPUT, PART_TWO_ROUNDS), 3579328);
     }
 }

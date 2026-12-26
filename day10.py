@@ -2,7 +2,8 @@ import sys
 
 
 DEFAULT_INPUT = "1113222113"
-ROUNDS = 40
+PART_ONE_ROUNDS = 40
+PART_TWO_ROUNDS = 50
 
 
 def next_sequence(sequence):
@@ -18,7 +19,7 @@ def next_sequence(sequence):
     return "".join(result)
 
 
-def look_and_say_length(input_sequence, rounds=ROUNDS):
+def look_and_say_length(input_sequence, rounds=PART_ONE_ROUNDS):
     sequence = input_sequence
     for _ in range(rounds):
         sequence = next_sequence(sequence)
@@ -36,7 +37,8 @@ def main():
         print("Starting sequence must contain only digits.", file=sys.stderr)
         return 2
 
-    print(look_and_say_length(input_sequence))
+    print(look_and_say_length(input_sequence, PART_ONE_ROUNDS))
+    print(look_and_say_length(input_sequence, PART_TWO_ROUNDS))
     return 0
 
 
